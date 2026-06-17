@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Digital Systems Society — Career College, Bhopal</title>
+<meta name="description" content="DSS is a student-run club at Career College, Bhopal for those who want to understand, build, and produce around technology — AI, digital systems, and their consequences." />
+<meta name="robots" content="index, follow" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --black: #0a0a0a;
+  --dark: #111111;
+  --card: #181818;
+  --border: #2a2a2a;
+  --white: #ffffff;
+  --offwhite: #e8e6e0;
+  --muted: #888;
+  --purple: #6F08B6;
+  --purple-light: #8E2FD0;
+  --serif: 'EB Garamond', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--black); color: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a, button { cursor: pointer; }
+button { border: none; background: none; font-family: var(--sans); }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 2.5rem;
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; }
+.nav-logo-text { font-size: 0.9rem; font-weight: 500; color: var(--white); letter-spacing: 0.02em; }
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links a { font-size: 0.78rem; font-weight: 400; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; text-decoration: none; cursor: pointer; }
+.nav-links a:hover, .nav-links a.active { color: var(--white); }
+.nav-apply { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white); background: var(--purple); padding: 0.55rem 1.4rem; border-radius: 3px; transition: background 0.2s; }
+.nav-apply:hover { background: var(--purple-light); }
+.nav-hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; cursor: pointer; padding: 6px; background: none; border: none; z-index: 101; }
+.nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: transform 0.3s ease, opacity 0.3s ease; transform-origin: center; }
+.nav-drawer { display: none; position: fixed; top: 57px; left: 0; right: 0; bottom: 0; background: rgba(8,8,8,0.98); backdrop-filter: blur(24px); z-index: 99; flex-direction: column; align-items: flex-start; justify-content: center; padding: 3rem 2rem; border-top: 1px solid var(--border); }
+.nav-drawer.open { display: flex; }
+.nav-drawer a { font-family: var(--serif); font-size: 2.2rem; font-weight: 400; color: var(--muted); margin-bottom: 1.25rem; cursor: pointer; transition: color 0.2s; text-decoration: none; display: block; }
+.nav-drawer a:hover, .nav-drawer a.active { color: var(--white); }
+.nav-drawer .drawer-apply { margin-top: 1.5rem; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white); background: var(--purple); padding: 0.8rem 2rem; border-radius: 3px; border: none; cursor: pointer; font-family: var(--sans); transition: background 0.2s; }
+.nav-drawer .drawer-apply:hover { background: var(--purple-light); }
+
+/* HERO */
+.hero { min-height: 100vh; position: relative; display: flex; align-items: flex-end; padding: 0 3rem 4.5rem; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1800&q=80') center/cover; filter: brightness(0.3); }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,0.75) 40%, rgba(0,0,0,0.2) 100%), linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%); }
+.hero-content { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: flex-end; width: 100%; }
+.hero-headline { font-family: var(--serif); font-size: clamp(2.8rem, 5vw, 5rem); font-weight: 400; line-height: 1.1; color: var(--white); margin-bottom: 2.5rem; max-width: 14ch; }
+.hero-actions { display: flex; gap: 1rem; align-items: center; }
+.btn-filled { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white); background: var(--purple); padding: 0.75rem 1.75rem; border-radius: 3px; transition: background 0.2s; display: inline-block; text-decoration: none; border: none; font-family: var(--sans); cursor: pointer; }
+.btn-filled:hover { background: var(--purple-light); }
+.btn-outline { font-size: 0.75rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--offwhite); display: inline-flex; align-items: center; gap: 0.4rem; transition: color 0.2s; background: none; border: none; font-family: var(--sans); cursor: pointer; }
+.btn-outline:hover { color: var(--white); }
+.quote-card { background: rgba(255,255,255,0.07); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.11); border-radius: 10px; padding: 1.75rem; max-width: 340px; display: flex; gap: 1.25rem; align-items: flex-start; flex-shrink: 0; }
+.quote-text-block { flex: 1; }
+.quote-mark { font-family: var(--serif); font-size: 3rem; line-height: 0.8; color: rgba(255,255,255,0.18); margin-bottom: 0.5rem; }
+.quote-text { font-family: var(--serif); font-size: 1.08rem; font-style: italic; line-height: 1.5; color: var(--white); margin-bottom: 1rem; }
+.quote-author { font-size: 0.63rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+/* SECTIONS */
+.about { background: var(--black); padding: 5rem 3rem; border-top: 1px solid var(--border); }
+.about-label { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 400; color: var(--purple); margin-bottom: 1.25rem; font-style: italic; }
+.about-desc { font-size: 0.95rem; line-height: 1.75; color: var(--muted); max-width: 680px; font-weight: 300; margin-bottom: 3rem; }
+.pillar-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.pillar { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 2rem 1.75rem; transition: background 0.25s, border-color 0.25s; }
+.pillar:hover { background: rgba(111,8,182,0.10); border-color: rgba(111,8,182,0.35); }
+.pillar-num { font-family: var(--serif); font-size: 0.85rem; font-style: italic; color: var(--purple-light); margin-bottom: 1rem; display: block; }
+.pillar-title { font-family: var(--serif); font-size: 1.15rem; font-weight: 500; color: var(--white); margin-bottom: 0.6rem; }
+.pillar-desc { font-size: 0.85rem; line-height: 1.7; color: var(--muted); font-weight: 300; }
+.about-footer { margin-top: 2.5rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; color: var(--muted); letter-spacing: 0.04em; transition: color 0.2s; cursor: pointer; width: fit-content; background: none; border: none; font-family: var(--sans); }
+.about-footer:hover { color: var(--white); }
+
+.membership { background: var(--dark); padding: 5rem 3rem; border-top: 1px solid var(--border); }
+.section-eyebrow { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--purple-light); margin-bottom: 0.75rem; }
+.section-title { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 400; color: var(--white); margin-bottom: 1rem; line-height: 1.15; }
+.section-title em { font-style: italic; color: var(--muted); }
+.section-body { font-size: 0.92rem; line-height: 1.75; color: var(--muted); max-width: 560px; font-weight: 300; margin-bottom: 3rem; }
+.req-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+.req-card { background: var(--dark); padding: 2rem 1.75rem; transition: background 0.2s; }
+.req-card:hover { background: #1e1e1e; }
+.req-icon { font-family: var(--serif); font-size: 1.5rem; color: var(--purple-light); margin-bottom: 1rem; }
+.req-title { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; color: var(--white); margin-bottom: 0.5rem; }
+.req-text { font-size: 0.83rem; line-height: 1.6; color: var(--muted); font-weight: 300; }
+
+/* TEAM */
+.team { background: var(--black); padding: 5rem 3rem; border-top: 1px solid var(--border); }
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+.team-card { background: var(--dark); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; cursor: pointer; transition: border-color 0.2s; }
+.team-card:hover { border-color: var(--purple); }
+.team-photo { width: 100%; height: 320px; object-fit: cover; object-position: top; display: block; }
+.team-initials { width: 100%; height: 320px; display: flex; align-items: center; justify-content: center; background: var(--card); font-family: var(--serif); font-size: 3rem; color: var(--muted); }
+.team-info { padding: 1.5rem 1.75rem 1.75rem; }
+.team-name { font-family: var(--serif); font-size: 1.2rem; color: var(--white); margin-bottom: 0.3rem; }
+.team-role { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--purple-light); margin-bottom: 0.3rem; }
+.team-dept { font-size: 0.8rem; color: var(--muted); font-weight: 300; }
+.team-cta { margin-top: 1rem; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--purple-light); }
+
+/* PROJECTS */
+.projects { background: var(--dark); padding: 5rem 3rem; border-top: 1px solid var(--border); }
+.project-list { border-top: 1px solid var(--border); margin-top: 3rem; }
+.project-item { display: grid; grid-template-columns: 100px 1fr auto; gap: 2rem; align-items: start; padding: 1.75rem 0; border-bottom: 1px solid var(--border); transition: padding 0.15s, background 0.15s; cursor: default; }
+.project-item.has-link { cursor: pointer; }
+.project-item.has-link:hover { background: rgba(111,8,182,0.06); margin: 0 -3rem; padding: 1.75rem 3rem; }
+.project-year { font-family: var(--serif); font-size: 0.82rem; color: var(--muted); font-style: italic; padding-top: 3px; }
+.project-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 500; color: var(--white); margin-bottom: 0.3rem; }
+.project-desc { font-size: 0.83rem; line-height: 1.6; color: var(--muted); font-weight: 300; }
+.project-read { margin-top: 0.5rem; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--purple-light); }
+.project-tag { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--purple-light); background: rgba(111,8,182,0.12); padding: 0.25rem 0.7rem; border: 1px solid rgba(111,8,182,0.3); border-radius: 2px; white-space: nowrap; height: fit-content; }
+
+/* EVENTS */
+.events { background: var(--black); padding: 5rem 3rem; border-top: 1px solid var(--border); }
+.event-accordion { margin-top: 3rem; border-top: 1px solid var(--border); }
+.event-card { border-bottom: 1px solid var(--border); }
+.event-header { display: grid; grid-template-columns: 80px 1fr auto; gap: 2rem; align-items: start; padding: 1.75rem 0; cursor: pointer; transition: background 0.15s; }
+.event-header:hover { background: rgba(111,8,182,0.04); margin: 0 -3rem; padding: 1.75rem 3rem; }
+.event-date-block { text-align: center; padding-top: 2px; }
+.event-date-day { font-family: var(--serif); font-size: 2rem; font-weight: 400; color: var(--white); line-height: 1; }
+.event-date-month { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 0.2rem; }
+.event-date-year { font-size: 0.65rem; color: var(--muted); }
+.event-type-label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--purple-light); margin-bottom: 0.4rem; }
+.event-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 500; color: var(--white); margin-bottom: 0.5rem; }
+.event-time-venue { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+.event-time-venue span { font-size: 0.72rem; color: var(--muted); }
+.badge-upcoming { background: var(--purple); color: var(--white); padding: 0.15rem 0.55rem; border-radius: 2px; font-size: 0.6rem !important; letter-spacing: 0.1em; text-transform: uppercase; }
+.badge-planned { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 0.15rem 0.55rem; border-radius: 2px; font-size: 0.6rem !important; letter-spacing: 0.1em; text-transform: uppercase; }
+.event-toggle-btn { font-size: 1.2rem; color: var(--muted); transition: transform 0.25s; padding-top: 2px; }
+.event-card.open .event-toggle-btn { transform: rotate(180deg); }
+.event-body { display: none; padding: 0 0 2rem; }
+.event-card.open .event-body { display: block; }
+.event-body-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: 1.5rem 0; border-top: 1px solid var(--border); }
+.event-detail-label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; margin-top: 1rem; }
+.event-detail-label:first-child { margin-top: 0; }
+.event-detail-val { font-family: var(--serif); font-size: 1rem; color: var(--offwhite); }
+.event-desc { font-size: 0.88rem; line-height: 1.7; color: var(--muted); font-weight: 300; }
+
+/* JOIN */
+.join { background: var(--dark); padding: 5rem 3rem; border-top: 1px solid var(--border); }
+.join-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; margin-top: 3rem; }
+.join-info-block { margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+.join-info-block:last-child { border-bottom: none; margin-bottom: 0; }
+.join-info-title { font-family: var(--serif); font-size: 1rem; font-weight: 500; color: var(--white); margin-bottom: 0.4rem; }
+.join-info-text { font-size: 0.85rem; line-height: 1.65; color: var(--muted); font-weight: 300; }
+
+/* CONTACT */
+.contact { background: var(--black); padding: 5rem 3rem; border-top: 1px solid var(--border); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-top: 3rem; align-items: start; }
+.contact-item { margin-bottom: 1.5rem; }
+.contact-label { font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
+.contact-val { font-family: var(--serif); font-size: 1.05rem; color: var(--offwhite); }
+.footer-logo { font-family: var(--serif); font-size: 2.5rem; color: #2a2a2a; margin-bottom: 0.5rem; }
+.footer-copy { font-size: 0.72rem; color: #444; letter-spacing: 0.05em; margin-bottom: 1.5rem; }
+.footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.footer-links a { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: #444; transition: color 0.2s; text-decoration: none; cursor: pointer; }
+.footer-links a:hover { color: var(--muted); }
+
+/* MODAL */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+.modal-box { background: var(--dark); border: 1px solid var(--border); border-radius: 8px; padding: 2.5rem; max-width: 480px; width: 100%; }
+.modal-header { display: flex; gap: 1.5rem; align-items: flex-start; margin-bottom: 1.5rem; }
+.modal-photo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: top; border: 1px solid var(--border); flex-shrink: 0; }
+.modal-initials { width: 72px; height: 72px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 1.4rem; color: var(--muted); flex-shrink: 0; }
+.modal-name { font-family: var(--serif); font-size: 1.3rem; color: var(--white); margin-bottom: 0.2rem; }
+.modal-role { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--purple-light); margin-bottom: 0.3rem; }
+.modal-dept { font-size: 0.8rem; color: var(--muted); font-weight: 300; }
+.modal-bio { font-size: 0.88rem; line-height: 1.75; color: var(--muted); font-weight: 300; margin-bottom: 1.5rem; }
+.modal-close { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: none; border: 1px solid var(--border); padding: 0.5rem 1.25rem; border-radius: 3px; cursor: pointer; font-family: var(--sans); }
+
+/* PAGE */
+.page { animation: fadeUp 0.3s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  nav { padding: 0.9rem 1.25rem; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .hero { padding: 0 1.25rem 3rem; }
+  .hero-content { grid-template-columns: 1fr; gap: 1.5rem; }
+  .quote-card { max-width: 100%; }
+  .about, .membership, .team, .projects, .events, .join, .contact { padding: 3.5rem 1.25rem; }
+  .join-inner, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .pillar-list { grid-template-columns: 1fr; }
+  .event-header { grid-template-columns: 60px 1fr auto; gap: 1rem; }
+  .event-body-inner { grid-template-columns: 1fr; gap: 1rem; }
+  .project-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  .project-item.has-link:hover { margin: 0; padding: 1.75rem 0; }
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-logo" onclick="goTo('home')">
+    <span class="nav-logo-text">Digital Systems Society</span>
+  </div>
+  <div class="nav-links" id="nav-links">
+    <a onclick="goTo('home')" id="nav-home" class="active">Home</a>
+    <a onclick="goTo('team')" id="nav-team">Team</a>
+    <a onclick="goTo('projects')" id="nav-projects">Outputs</a>
+    <a onclick="goTo('events')" id="nav-events">Events</a>
+    <a onclick="goTo('resources')" id="nav-resources">Resources</a>
+    <a onclick="goTo('contact')" id="nav-contact">Contact</a>
+    <button class="nav-apply" onclick="goTo('join')">Apply</button>
+  </div>
+  <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-drawer" id="drawer">
+  <a onclick="goTo('home')">Home</a>
+  <a onclick="goTo('team')">Team</a>
+  <a onclick="goTo('projects')">Outputs</a>
+  <a onclick="goTo('events')">Events</a>
+  <a onclick="goTo('resources')">Resources</a>
+  <a onclick="goTo('contact')">Contact</a>
+  <button class="drawer-apply" onclick="goTo('join')">Apply →</button>
+</div>
+
+<!-- PAGES -->
+<div id="page-home" class="page">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div>
+        <h1 class="hero-headline">Technology is the context. We study the consequences.</h1>
+        <div class="hero-actions">
+          <button class="btn-filled" onclick="goTo('join')">Stay Updated</button>
+          <button class="btn-outline" onclick="goTo('events')">Events →</button>
+        </div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-text-block">
+          <div class="quote-mark">"</div>
+          <div class="quote-text">Technology is neither good nor bad; nor is it neutral.</div>
+          <div class="quote-author">Melvin Kranzberg<br>Historian of Technology</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="about">
+    <div class="about-label">About</div>
+    <p class="about-desc">We are at a civilizational inflection point with new emerging technologies constantly changing society. DSS is a student-run club for those who want to be part of this change, grow alongside it, and understand it.</p>
+    <div class="pillar-list">
+      <div class="pillar"><span class="pillar-num">I</span><div class="pillar-title">Understand</div><div class="pillar-desc">Deep engagement with how AI, data systems, and emerging technology are restructuring organizations, work, and societies.</div></div>
+      <div class="pillar"><span class="pillar-num">II</span><div class="pillar-title">Build & Execute</div><div class="pillar-desc">Real projects with real outcomes — case studies, tooling, analyses — applied to problems that matter now.</div></div>
+      <div class="pillar"><span class="pillar-num">III</span><div class="pillar-title">Produce</div><div class="pillar-desc">Written outputs, reports, and publishable work that contribute to institutional knowledge beyond the classroom.</div></div>
+    </div>
+    <button class="about-footer" onclick="goTo('join')">Full Membership Details →</button>
+  </section>
+</div>
+
+<div id="page-team" class="page" style="display:none;">
+  <div style="height:72px"></div>
+  <section class="team">
+    <div class="section-eyebrow">Leadership</div>
+    <h1 class="section-title">The people <em>running</em> DSS.</h1>
+    <div class="team-grid" id="team-grid"></div>
+  </section>
+</div>
+
+<div id="page-projects" class="page" style="display:none;">
+  <div style="height:72px"></div>
+  <section class="projects">
+    <div class="section-eyebrow">Outputs & Research</div>
+    <h1 class="section-title">Work that leaves <em>a record.</em></h1>
+    <p class="section-body">Members produce published or delivered work every year. First cohort intake ongoing — outputs forthcoming.</p>
+    <div class="project-list" id="project-list"></div>
+  </section>
+</div>
+
+<div id="page-events" class="page" style="display:none;">
+  <div style="height:72px"></div>
+  <section class="events">
+    <div class="section-eyebrow">Events</div>
+    <h1 class="section-title">DSS <em>calendar.</em></h1>
+    <div class="event-accordion" id="event-accordion"></div>
+  </section>
+</div>
+
+<div id="page-resources" class="page" style="display:none;">
+  <div style="height:72px"></div>
+  <section class="projects">
+    <div class="section-eyebrow">Resources</div>
+    <h1 class="section-title">Reading, <em>reference & tools.</em></h1>
+    <p class="section-body">Resources curated by DSS — readings, frameworks, courses, and tools relevant to digital systems, technology, and organisations.</p>
+    <div id="resources-content" style="margin-top:2rem;">
+      <div style="padding:3rem;background:var(--black);border:1px solid var(--border);border-radius:4px;text-align:center;">
+        <div style="font-family:var(--serif);font-size:1.5rem;color:var(--purple-light);font-style:italic;margin-bottom:0.75rem;">Coming Soon</div>
+        <p style="font-size:0.85rem;color:var(--muted);font-weight:300;line-height:1.7;">Resources will be added here as the first cohort gets underway.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="page-join" class="page" style="display:none;">
+  <div style="height:72px"></div>
+  <section class="join">
+    <div class="section-eyebrow">Apply</div>
+    <p class="section-body">Selective. DSS looks for students who take ideas seriously, show up, and contribute something real.</p>
+    <div class="join-inner">
+      <div style="padding:2.5rem;background:var(--black);border:1px solid var(--border);border-radius:4px;text-align:center;">
+        <div style="font-family:var(--serif);font-size:2rem;color:var(--purple-light);margin-bottom:0.75rem;font-style:italic;">Coming Soon</div>
+        <p style="font-size:0.88rem;color:var(--muted);line-height:1.7;font-weight:300;">Applications open once a year, winter/even semester.</p>
+      </div>
+      <div>
+        <div class="join-info-block">
+          <div class="join-info-title">When does intake open?</div>
+          <div class="join-info-text">Once a year, winter/even semester. Applications reviewed by the founding committee.</div>
+        </div>
+        <div class="join-info-block">
+          <div class="join-info-title">Who can apply?</div>
+          <div class="join-info-text">Students from any department at Career College, Bhopal. No technical background required — intellectual seriousness is the criterion.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="page-contact" class="page" style="display:none;">
+  <div style="height:72px"></div>
+  <section class="contact">
+    <div class="section-eyebrow">Contact</div>
+    <h1 class="section-title">Get in <em>touch.</em></h1>
+    <div class="contact-grid">
+      <div>
+        <p style="font-size:0.92rem;line-height:1.75;color:var(--muted);font-weight:300;margin-bottom:2.5rem;max-width:360px;">For partnership inquiries, speaker invitations, or general questions about DSS.</p>
+        <div class="contact-item"><div class="contact-label">Contact</div><div class="contact-val">contact.dss@gmail.com</div></div>
+        <div class="contact-item"><div class="contact-label">Institution</div><div class="contact-val">Career College, Bhopal</div></div>
+        <div class="contact-item"><div class="contact-label">Established</div><div class="contact-val">2026</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:flex-end;">
+        <div class="footer-logo">DSS</div>
+        <div class="footer-copy">Digital Systems Society · Career College, Bhopal</div>
+        <div class="footer-links">
+          <a onclick="goTo('team')">Team</a>
+          <a onclick="goTo('projects')">Outputs</a>
+          <a onclick="goTo('resources')">Resources</a>
+          <a onclick="goTo('join')">Apply</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" style="display:none;" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-header" id="modal-header"></div>
+    <p class="modal-bio" id="modal-bio"></p>
+    <button class="modal-close" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const TEAM = [
+  { initials: 'AJ', name: 'Arvind Jat', role: 'President', dept: 'B.Sc. Physics', photo: '', bio: 'Founded DSS in April 2026. Student of Physics at Career College, Bhopal with a focus on how technology reshapes institutions and society.' },
+  { initials: 'SP', name: 'Shaily Prasad', role: 'Events Chair', dept: 'B.Sc. Mathematics', photo: '', bio: 'Events Chair at DSS. Student of Mathematics at Career College, Bhopal.' },
+];
+
+const PROJECTS = [
+  { year: 'Forthcoming', title: 'AI & Organizational Cognition', desc: 'Research brief examining how AI deployment reshapes decision structures inside institutions.', tag: 'Research Brief', link: '' },
+  { year: 'Forthcoming', title: 'Digital Transformation Case Atlas', desc: "Documented transformation cases from India's higher-education and public sector contexts.", tag: 'Case Study', link: '' },
+  { year: 'Forthcoming', title: 'DSS Reading Series', desc: 'Annotated reading lists and synthesis documents from internal reading-group discussions.', tag: 'Discussion Output', link: '' },
+];
+
+const EVENTS = [
+  { day: 'TBD', month: 'Founding', year: '2026', title: 'Inaugural Meeting & Orientation', desc: 'First gathering of DSS members. Club values, operating rhythm, and member expectations.', venue: 'Career College, Bhopal', time: 'TBD', type: 'Internal Session', upcoming: true, link: '' },
+  { day: 'TBD', month: 'Sem 1', year: '2026', title: 'Speaker: Technology & Institutions', desc: 'External speaker from industry or research on technology and organisational change.', venue: 'TBD', time: 'TBD', type: 'Speaker Event', upcoming: true, link: '' },
+  { day: 'TBD', month: 'Sem 1', year: '2026', title: 'Workshop: Reading Technical Research', desc: 'A practical session on how to read and critique academic papers in information systems.', venue: 'TBD', time: 'TBD', type: 'Research Training', upcoming: true, link: '' },
+];
+
+// ── RENDER TEAM ───────────────────────────────────────────────────────────────
+const teamGrid = document.getElementById('team-grid');
+TEAM.forEach((m, i) => {
+  const card = document.createElement('div');
+  card.className = 'team-card';
+  card.onclick = () => openModal(i);
+  card.innerHTML = `
+    ${m.photo
+      ? `<img class="team-photo" src="${m.photo}" alt="${m.name}">`
+      : `<div class="team-initials">${m.initials}</div>`}
+    <div class="team-info">
+      <div class="team-name">${m.name}</div>
+      <div class="team-role">${m.role}</div>
+      <div class="team-dept">${m.dept}</div>
+      <div class="team-cta">View profile →</div>
+    </div>`;
+  teamGrid.appendChild(card);
+});
+
+// ── RENDER PROJECTS ───────────────────────────────────────────────────────────
+const projectList = document.getElementById('project-list');
+PROJECTS.forEach(p => {
+  const item = document.createElement('div');
+  item.className = 'project-item' + (p.link ? ' has-link' : '');
+  if (p.link) item.onclick = () => window.open(p.link, '_blank');
+  item.innerHTML = `
+    <div class="project-year">${p.year}</div>
+    <div>
+      <div class="project-title">${p.title}</div>
+      <div class="project-desc">${p.desc}</div>
+      ${p.link ? '<div class="project-read">Read →</div>' : ''}
+    </div>
+    <span class="project-tag">${p.tag}</span>`;
+  projectList.appendChild(item);
+});
+
+// ── RENDER EVENTS ─────────────────────────────────────────────────────────────
+const accordion = document.getElementById('event-accordion');
+EVENTS.forEach((e, i) => {
+  const card = document.createElement('div');
+  card.className = 'event-card';
+  card.id = 'event-' + i;
+  card.innerHTML = `
+    <div class="event-header" onclick="toggleEvent(${i})">
+      <div class="event-date-block">
+        <div class="event-date-day">${e.day}</div>
+        <div class="event-date-month">${e.month}</div>
+        <div class="event-date-year">${e.year}</div>
+      </div>
+      <div>
+        <div class="event-type-label">${e.type}</div>
+        <div class="event-title">${e.title}</div>
+        <div class="event-time-venue">
+          <span>⏰ ${e.time}</span>
+          <span>📍 ${e.venue}</span>
+          <span class="${e.upcoming ? 'badge-upcoming' : 'badge-planned'}">${e.upcoming ? 'Upcoming' : 'Planned'}</span>
+        </div>
+      </div>
+      <div class="event-toggle-btn">▾</div>
+    </div>
+    <div class="event-body">
+      <div class="event-body-inner">
+        <div>
+          <div class="event-detail-label">Description</div>
+          <div class="event-desc">${e.desc}</div>
+          ${e.link ? `<a href="${e.link}" target="_blank" class="btn-filled" style="display:inline-block;margin-top:1.5rem;font-size:0.68rem;padding:0.55rem 1.2rem;">View Event →</a>` : ''}
+        </div>
+        <div>
+          <div class="event-detail-label">Time</div>
+          <div class="event-detail-val">${e.time}</div>
+          <div class="event-detail-label">Venue</div>
+          <div class="event-detail-val">${e.venue}</div>
+        </div>
+      </div>
+    </div>`;
+  accordion.appendChild(card);
+});
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────────
+const PAGES = ['home','team','projects','events','resources','join','contact'];
+let current = 'home';
+
+function goTo(id) {
+  PAGES.forEach(p => {
+    document.getElementById('page-' + p).style.display = p === id ? 'block' : 'none';
+    const navEl = document.getElementById('nav-' + p);
+    if (navEl) navEl.classList.toggle('active', p === id);
+  });
+  current = id;
+  window.scrollTo(0, 0);
+  closeMenu();
+}
+
+// ── HAMBURGER ─────────────────────────────────────────────────────────────────
+let menuOpen = false;
+function toggleMenu() {
+  menuOpen = !menuOpen;
+  const drawer = document.getElementById('drawer');
+  const spans = document.querySelectorAll('.nav-hamburger span');
+  drawer.classList.toggle('open', menuOpen);
+  if (menuOpen) {
+    spans[0].style.transform = 'rotate(45deg) translate(4px,5px)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'rotate(-45deg) translate(4px,-5px)';
+  } else {
+    spans[0].style.transform = 'none';
+    spans[1].style.opacity = '1';
+    spans[2].style.transform = 'none';
+  }
+}
+function closeMenu() {
+  menuOpen = false;
+  document.getElementById('drawer').classList.remove('open');
+  const spans = document.querySelectorAll('.nav-hamburger span');
+  spans[0].style.transform = 'none';
+  spans[1].style.opacity = '1';
+  spans[2].style.transform = 'none';
+}
+
+// ── EVENTS ACCORDION ─────────────────────────────────────────────────────────
+function toggleEvent(i) {
+  const card = document.getElementById('event-' + i);
+  card.classList.toggle('open');
+}
+
+// ── MODAL ─────────────────────────────────────────────────────────────────────
+function openModal(i) {
+  const m = TEAM[i];
+  document.getElementById('modal-header').innerHTML = `
+    ${m.photo
+      ? `<img class="modal-photo" src="${m.photo}" alt="${m.name}">`
+      : `<div class="modal-initials">${m.initials}</div>`}
+    <div>
+      <div class="modal-name">${m.name}</div>
+      <div class="modal-role">${m.role}</div>
+      <div class="modal-dept">${m.dept}</div>
+    </div>`;
+  document.getElementById('modal-bio').textContent = m.bio;
+  document.getElementById('modal').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+</script>
+</body>
+</html>
